@@ -1,3 +1,3 @@
 Welcome to the MxReturnCode wiki!
 
-Licence
+[Licence](https://github.com/wpqs/MxReturnCode/wiki/Licence)
