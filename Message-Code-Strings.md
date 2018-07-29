@@ -19,6 +19,8 @@ public const string MxErrTest = "MxErrTest";
 
 4. Add strings for each user message defined in UserMsg to each of the resources files you have created. User error messages should follow the convention - first sentence=summary. last sentence=action. [rest]=detail (full stop + space after summary and details, but not after action. 
 
+5. When publishing a package with User Messages provide a copy of the associated UsrMsg class in the project's Wiki so people using your package know what strings they need to provide in their resources files.
+
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Coding defect. Please report this problem"
 
