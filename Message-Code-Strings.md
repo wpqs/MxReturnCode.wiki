@@ -13,7 +13,7 @@ public const string MxErrTest = "MxErrTest";
 //"Error test. Coding defect. Please report this problem"
 }
 ```
-2. Add a string for each additional message you create in your project following the convention of MxMsgNotFound and MxErrTest. If you intend to publish your package then choose a prefix that is likely to be unique rather than Mx.
+2. Add a string for each additional message you create in your project following the convention of MxMsgNotFound or MxErrTest. If you intend to publish your package then choose a prefix that is likely to be unique rather than Mx.
 
 3. For each of your projects that will display user messages create a resource file within the Properties folder for each of the cultures you want to support (see UserMsg.SupportedCultures). You must support 'en' and set your project's Assembly Neutral Language as 'en' (English without any qualifying culture like GB, US). The resource file to support 'en' must be called 'Resources.resx' and the resource files to support other cultures must have the name of the culture in the name, for example 'Resources.fr-FR.resx'.
 
