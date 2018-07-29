@@ -2,16 +2,16 @@ When adding MxReturnCode to your project
 
 1. Create a class for defining your User Messages, for example 
 
-    public static class UserMsg
-    {
-        public const string SupportedCultures = "en;fr-FR;";      //must end with ;
-        //Messages
-        public const string MxMsgNotFound = "MxMsgNotFound";      
-                //"Message not found. Coding defect. Please report this problem" 
-        //Errors
-        public const string MxErrTest = "MxErrTest";  
-                //"Error test. Coding defect. Please report this problem"
-    }  
+`    public static class UserMsg`
+    `{`
+        `public const string SupportedCultures = "en;fr-FR;";      //must end with ;`
+        `//Messages`
+        `public const string MxMsgNotFound = "MxMsgNotFound";      `
+                `//"Message not found. Coding defect. Please report this problem" `
+        `//Errors`
+        `public const string MxErrTest = "MxErrTest";  `
+                `//"Error test. Coding defect. Please report this problem"`
+    `} ` 
 
 2. Add a string for each additional message you create in your project following the convention of MxMsgNotFound and MxErrTest. If you intend to publish your package then choose a prefix that is likely to be unique rather than Mx.
 
