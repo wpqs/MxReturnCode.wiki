@@ -17,7 +17,7 @@ public const string MxErrTest = "MxErrTest";
 ```
 2. Add a string for each additional message you create in your project following the convention of MxMsgNotFound or MxErrTest. If you intend to publish your package then choose a prefix that is likely to be unique rather than Mx.
 
-3. For each of your projects that will display user messages create a resource file for each of the cultures you want to support (see UserMsg.SupportedCultures). 
+3. For each of your projects that will display user messages create a resource file for each of the cultures you want to support (see UserMsg.SupportedCultures and steps 7 and 8 below) 
 
 4. Add strings for each user message defined in UserMsg to each of the resources files you have created. User error messages should follow the convention - first sentence=summary. last sentence=action. [rest]=detail (full stop + space after summary and details, but not after action. 
 
