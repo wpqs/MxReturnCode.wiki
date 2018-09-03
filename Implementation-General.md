@@ -48,17 +48,14 @@ MxErrTest | Error test. Coding defect. Please report this problem | note
 MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
 MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème | note
 ```
-
-9. 
-```
-MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
-```
-
 9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement. This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 ```
 static int Main(string[] args)
 {
-    MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");    
+    MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");  
+
+    MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
+  
     rc += AddFunction(99, 101);
     if (rc.IsContinue())
     {
