@@ -24,24 +24,30 @@ public const string MxErrTest = "MxErrTest";
 5. When publishing a package with User Messages provide a copy of the associated UsrMsg class in the project's Wiki so people using your package know what strings they need to provide in their resources files. For example, anyone using MxResult knows they need to provide resource strings for "MxMsgNotFound" and "MxErrTest" as well as having a suggestion for their values.
 
 6. Set TargetApp project Properties (Solution Explorer, select Project, right click | Properties)
-* Package 
-  * Set Assembly Neutral Language = English
-  * Package Version 1.0.0
-  * Assembly Version 1.0.0.0
-  * File Version 1.0.0.0
+* Package
+ ```
+Set Assembly Neutral Language = **English**
+Package Version 1.0.0
+Assembly Version 1.0.0.0
+File Version 1.0.0.0
+```
 * Resources - Create Resources.resx (MUST BE EXACT NAME)
 
 7. Add Resource Strings to TargetApp Resources.resx (or any other Project that will display UserMsg)
 * Open Resources.resx and add string (code | value | note) for each User Error code string in UserMsg.cs with at least the following
-  * MxMsgNotFound | Error information not found. Coding defect. Please report this problem | note
-  * MxErrTest |	Error test. Coding defect. Please report this problem |	note
+```
+MxMsgNotFound | Error information not found. Coding defect. Please report this problem | note
+MxErrTest | Error test. Coding defect. Please report this problem | note
+```
 
 8. Create additional resource files to TargetApp for each culture in SupportedCultures
 * Create file - Solution Explorer, select Project, select Properties - right-click | Add - New Item, Resources File 
 * Name file as Resources.fr-FR.resx (MUST BE EXACT NAME - Resources)
 * Open Resources.fr-FR.resx and add resource strings for each User Error code string in UserMsg.cs
-  * MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
-  * MxErrTest |	Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème |	note
+```
+MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
+MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème | note
+```
 
 9.  Initialise at the entry point of your program or in Startup (at least sometime before you display a UserMessage)
 ```
