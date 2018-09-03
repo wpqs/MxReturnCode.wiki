@@ -38,7 +38,7 @@ public const string MxErrTest = "MxErrTest";
 
 8. Create additional resource files to TargetApp for each culture in SupportedCultures
 * Create file - Solution Explorer, select Project, select Properties - right-click | Add - New Item, Resources File 
-* Name file as Resources.fr-FR.resx (MUST BE EXACT NAME - Resources NOT Resource1 and fr-FR as given SupportedCultures)
+* Name file as Resources.fr-FR.resx (MUST BE EXACT NAME - Resources)
 * Open Resources.fr-FR.resx and add resource strings for each User Error code string in UserMsg.cs
   * MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
   * MxErrTest |	Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème |	note
