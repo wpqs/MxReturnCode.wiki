@@ -1,4 +1,4 @@
-When adding MxReturnCode to your project
+### Adding MxReturnCode to your project (TargetApp)
 
 1. Create a class for defining your User Messages, for example 
 ```
@@ -23,11 +23,66 @@ public const string MxErrTest = "MxErrTest";
 
 5. When publishing a package with User Messages provide a copy of the associated UsrMsg class in the project's Wiki so people using your package know what strings they need to provide in their resources files. For example, anyone using MxResult knows they need to provide resource strings for "MxMsgNotFound" and "MxErrTest" as well as having a suggestion for their values.
 
+6. Set TargetApp project Properties (Solution Explorer, select Project, right click | Properties)
+* Package 
+  * Set Assembly Neutral Language = English
+  * Package Version 1.0.0
+  * Assembly Version 1.0.0.0
+  * File Version 1.0.0.0
+* Resources - Create Resources.resx (MUST BE EXACT NAME)
+
+7. Add Resource Strings to TargetApp Resources.resx (or any other Project that will display UserMsg)
+* Open Resources.resx and add string (code | value | note) for each User Error code string in UserMsg.cs with at least the following
+  * MxMsgNotFound | Error information not found. Coding defect. Please report this problem | note
+  * MxErrTest |	Error test. Coding defect. Please report this problem |	note
+
+8. Create additional resource files to TargetApp for each culture in SupportedCultures
+* Create file - Solution Explorer, select Project, select Properties - right-click | Add - New Item, Resources File 
+* Name file as Resources.fr-FR.resx (MUST BE EXACT NAME - Resources NOT Resource1 and fr-FR as given SupportedCultures)
+* Open Resources.fr-FR.resx and add resource strings for each User Error code string in UserMsg.cs
+  * MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
+  * MxErrTest |	Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème |	note
+
+9.  Initialise at the entry point of your program or in Startup (at least sometime before you display a UserMessage)
+```
+MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
+```
+
+10. Create MxReturnCode at start of Main (or Controller Action) and increment after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) 
+```
+MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");    
+rc += GetCalculation();
+if (rc.IsContinue())
+{
+  rc += GetFurtherResult()
+}
+```
+11.  Display the technical error message to a log or console
+```
+Console.WriteLine(rc.GetErrorTechMsg());
+```
+12.  Display the User Message or User Error message to console, dialog, webpage
+```
+Console.WriteLine(rc.GetErrorTechMsg());
+
+ViewBag("error", rc.GetErrorUserMsg())
+
+Console.WriteLine(UserMsg.Get("MxErrTest");
+```   
+
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Coding defect. Please report this problem"
 
 * You must support 'en' and set your project's Assembly Neutral Language as 'en' (English without any qualifying culture like GB, US). 
 
 * The resource file to support 'en' must be called 'Resources.resx' and the resource files to support other cultures must have the name of the culture in the name, for example 'Resources.fr-FR.resx'. To ensure the correct locations of these resource files select the Properties folder of the project (as shown in Solution Explorer), right click | Add new item - Resources File.
+
+* The optional parameter defects@ovaryvis.org is the email address which will receive any defect reports. It is stored in a static so only needs to be defined once. In the case of a WebApp best done in Startup
+
+* Methods in the calling tree create MxReturnCode in the same way as main. Typically the deepest methods calls SetResult() which in turn calls SetSuccess()
+	
+* IsSuccess() returns true if IsError() returns false - i.e. _errorCode != NoError or 0 
+
+* If there is no error in a submethod then IsContinue() sets _errorCode = UnknownError even if SetSuccess() not called. This means you can get the result of the submethod and then continue with further processing that eventaully calls SetResult. 
 
  
