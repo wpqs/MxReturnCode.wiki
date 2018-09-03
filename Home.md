@@ -16,7 +16,7 @@ In addition to supporting user error messages in different languages, MxReturnCo
 
 ### Implementation Details
  
-[Message Code Strings](https://github.com/wpqs/MxReturnCode/wiki/Message-Code-Strings)
+[General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
 
 ### Public Release Details
 
