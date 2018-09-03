@@ -24,9 +24,9 @@ public const string MxErrTest = "MxErrTest";
 5. When publishing a package with User Messages provide a copy of the associated UsrMsg class in the project's Wiki so people using your package know what strings they need to provide in their resources files. For example, anyone using MxResult knows they need to provide resource strings for "MxMsgNotFound" and "MxErrTest" as well as having a suggestion for their values.
 
 6. Set TargetApp project Properties (Solution Explorer, select Project, right click | Properties)
-* Package
+* Package - must set Neutral Language as English
  ```
-Set Assembly Neutral Language = **English**
+Set Assembly Neutral Language = English
 Package Version 1.0.0
 Assembly Version 1.0.0.0
 File Version 1.0.0.0
