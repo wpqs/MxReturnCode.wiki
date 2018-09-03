@@ -1,0 +1,1 @@
+fixed a few problems and did a better job of initialisation
