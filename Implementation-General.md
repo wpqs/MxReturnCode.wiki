@@ -57,12 +57,16 @@ static int Main(string[] args)
     MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
   
     rc += AddFunction(99, 101);
-    if (rc.IsContinue())
+    if (rc.IsError())
+        log(rc.GetErrorTechMsg());
+    else
     {
-        rc += GetFurtherResult()
+        rc += GetFurtherResult();
     }
-    log(rc.GetErrorTechMsg());
-    Console.WriteLine(UserMsg.Get("MxErrTest");
+    if (rc.IsError())
+         Console.WriteLine(rc.GetErrorUserMsg());
+    else
+        Console.WriteLine(UserMsg.Get("MxSuccess"));
     return rc.GetResult()
 }
 
