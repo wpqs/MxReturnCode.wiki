@@ -49,46 +49,37 @@ MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vou
 MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème | note
 ```
 
-9.  Initialise at the entry point of your program or in Startup (at least sometime before you display a UserMessage)
+9. 
 ```
 MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
 ```
 
-10. Create MxReturnCode at start of Main (or Controller Action) and increment after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) 
+9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement. This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 ```
-MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");    
-rc += AddFunction(99, 101);
-if (rc.IsContinue())
+static int Main(string[] args)
 {
-  rc += GetFurtherResult()
+    MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");    
+    rc += AddFunction(99, 101);
+    if (rc.IsContinue())
+    {
+        rc += GetFurtherResult()
+    }
+    log(rc.GetErrorTechMsg());
+    Console.WriteLine(UserMsg.Get("MxErrTest");
+    return rc.GetResult()
 }
 
 public MxReturnCode<int> AddFunction(int a, int b)
 {
-  MxReturnCode<int> rc = new MxReturnCode<int>("AddFunction()", -1);
-
-  if ((a > b) || (b > 200))
-   rc.SetError(2010301, MxError.Source.Param, "bad data", UserMsg.MxErrTest);
- else
- {
-   rc.SetResult(a + b);
- }
- return rc;
+    MxReturnCode<int> rc = new MxReturnCode<int>("AddFunction()", -1);
+    if ((a > b) || (b > 200))
+        rc.SetError(2010301, MxError.Source.Param, "bad data", UserMsg.MxErrTest);
+    else
+        rc.SetResult(a + b);
+    return rc;
 }
-```
-11.  Display the technical error message to a log or console
-```
-Console.WriteLine(rc.GetErrorTechMsg());
-```
-12.  Display the User Message or User Error message to console, dialog, webpage
-```
-Console.WriteLine(rc.GetErrorTechMsg());
 
-ViewBag("error", rc.GetErrorUserMsg())
-
-Console.WriteLine(UserMsg.Get("MxErrTest");
-```   
-
+```
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Coding defect. Please report this problem"
 
