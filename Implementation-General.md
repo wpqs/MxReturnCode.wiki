@@ -53,7 +53,6 @@ MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce probl�
 static int Main(string[] args)
 {
     MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");  
-
     MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
   
     rc += AddFunction(99, 101);
@@ -64,10 +63,10 @@ static int Main(string[] args)
         rc += GetFurtherResult();
     }
     if (rc.IsError())
-         Console.WriteLine(rc.GetErrorUserMsg());
+        Console.WriteLine(rc.GetErrorUserMsg());
     else
-        Console.WriteLine(UserMsg.Get("MxSuccess"));
-    return rc.GetResult()
+        Console.WriteLine(rc.GetResult());
+    return rc.GetResult();
 }
 
 public MxReturnCode<int> AddFunction(int a, int b)
