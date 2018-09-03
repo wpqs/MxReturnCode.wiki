@@ -57,10 +57,23 @@ MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
 10. Create MxReturnCode at start of Main (or Controller Action) and increment after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) 
 ```
 MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");    
-rc += GetCalculation();
+rc += AddFunction(99, 101);
 if (rc.IsContinue())
 {
   rc += GetFurtherResult()
+}
+
+public MxReturnCode<int> AddFunction(int a, int b)
+{
+  MxReturnCode<int> rc = new MxReturnCode<int>("AddFunction()", -1);
+
+  if ((a > b) || (b > 200))
+   rc.SetError(2010301, MxError.Source.Param, "bad data", UserMsg.MxErrTest);
+ else
+ {
+   rc.SetResult(a + b);
+ }
+ return rc;
 }
 ```
 11.  Display the technical error message to a log or console
