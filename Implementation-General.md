@@ -48,7 +48,7 @@ MxErrTest | Error test. Coding defect. Please report this problem | note
 MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vous plaît signaler ce problème | note
 MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème | note
 ```
-9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement. This implements the good practice of each method testing parameters upon entry and having just one return statement. 
+9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement.
 ```
 static int Main(string[] args)
 {
@@ -77,6 +77,8 @@ public MxReturnCode<int> AddFunction(int a, int b)
 }
 
 ```
+This implements the good practice of each method testing parameters upon entry and having just one return statement. 
+
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Coding defect. Please report this problem"
 
