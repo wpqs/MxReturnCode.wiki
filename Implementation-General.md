@@ -13,6 +13,8 @@ public const string MxMsgNotFound = "MxMsgNotFound";
 //Errors
 public const string MxErrTest = "MxErrTest";
 //"Error test. Coding defect. Please report this problem"
+
+
 }
 ```
 2. Add a string for each additional message you create in your project following the convention of MxMsgNotFound or MxErrTest. If you intend to publish your package then choose a prefix that is likely to be unique rather than Mx.
@@ -50,6 +52,10 @@ MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce probl�
 ```
 9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement.
 ```
+using System.Reflection;
+
+class Program
+{
 static int Main(string[] args)
 {
     MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");  
@@ -79,6 +85,16 @@ public MxReturnCode<int> AddFunction(int a, int b)
     return rc;
 }
 
+public static string GetVersion()
+{
+    string rc = "[not set}";
+
+    var ver = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+    if (ver != null)
+        rc = ver;
+    return rc;
+}
+}
 ```
 This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 
