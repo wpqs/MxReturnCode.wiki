@@ -99,7 +99,9 @@ public static string GetVersion()
 This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 
 ### NOTES:
-* You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Coding defect. Please report this problem"
+* You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Error messages not correctly setup. Please report this problem"
+  * three or more sentences: first sentence is summary of problem; last sentence is suggested action for user; middle sentence(s) contain more details about the probem
+  * do not add fullstop after final sentence
 
 * You must support 'en' and set your project's Assembly Neutral Language as 'en' (English without any qualifying culture like GB, US). 
 
