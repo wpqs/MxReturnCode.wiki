@@ -25,4 +25,5 @@ In addition to supporting user error messages in different languages, MxReturnCo
 
 ### Todo
 
+* Rename MxUserMsg to MxMsgs
 * Support providing user messages in different languages for ASP.NET Core 2.1 WebApps
