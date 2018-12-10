@@ -3,6 +3,7 @@
 MxReturnCode v1.5.32 now supports the recording errors as simple blob files. This is achieved by sending the error information as a string message to an Azure Service Bus queue monitored by an Azure Function App which has responsibility for writing the string to a blob. Implementation requires:
 
 1. Creating Azure Resources - it is presumed you already have an Azure Subscription and resource group like resMxReturnCode. The following commands can be issued from the Portal's Cloud Shell: 
+
    a. Initialise
 ````
 az account set --subscription MxPackage
