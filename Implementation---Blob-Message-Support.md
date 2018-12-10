@@ -39,6 +39,7 @@ Application settings:
 
 ````
 3. Setup for your Application - as described elsewhere
+
 a. Define the name of the container for storing messages (same as LogDirectories=mxreturncodeapp)
 ````
 select project, right-click | Properties - Product = MxReturncodeApp
