@@ -12,7 +12,7 @@ MxReturnCode aims to support the testing of return codes as an alternative to re
   * what to do next (try again later)
 * A good technical error message will give enough information to identify the line code where the error originated as well as associated information like data values. It will also give information about the calling tree.
 
-In addition to supporting user error messages in different languages, MxReturnCode also supports more general UserMessages in a user's own language - see MxUserMsg. MxReturnCode was initially developed for console or desktop apps. It can be used in WebApps, but foreign language support is lacking at present.
+In addition to supporting user error messages in different languages, MxReturnCode also supports more general UserMessages in a user's own language - see MxUserMsg. MxReturnCode was initially developed for console or desktop apps, but can also be used in WebApps
 
 ### Implementation Details
  
@@ -27,7 +27,3 @@ Note this project is still at an experimental stage
 * [v1.4.30 3 Sept 2018](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.4.30)
 * [v1.5.32 10 Dec 2018](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.5.32)
 
-### Todo
-
-* Rename MxUserMsg to MxMsgs
-* Support providing user messages in different languages for ASP.NET Core 2.1 WebApps
