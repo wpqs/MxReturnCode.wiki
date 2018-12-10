@@ -8,14 +8,14 @@ a. Initialise - create your own subscription and resource group or use existing 
 az account set --subscription MxPackage
 az group create --name resMxReturnCode --location "WestEurope"
 ````
-b. Create ServiceBus queue - you will need to use your own unique name for MxReturnCodeSBQ 
+b. Create ServiceBus queue - you will need to use your own unique name in place of MxReturnCodeSBQ 
 ````
 az servicebus namespace create  --name MxReturnCodeSBQ --location "WestEurope" --resource-group resMxReturnCode --sku Basic
 az servicebus queue create --name mxlogmsg --namespace-name MxReturnCodeSBQ --resource-group resMxReturnCode --max-size 1024 
 az servicebus queue authorization-rule create --namespace-name MxReturnCodeSBQ --resource-group resMxReturnCode --queue-name mxlogmsg --name authmxreturncodefnapp --rights Listen
 az servicebus queue authorization-rule create --namespace-name MxReturnCodeSBQ --resource-group resMxReturnCode --queue-name mxlogmsg --name authmxreturncodecmdapp --rights Send
 ````
-c. Create Storage account for the blobs - you will need to use your own unique name for mxreturncodestorageac
+c. Create Storage account for the blobs - you will need to use your own unique name in place of mxreturncodestorageac
 ````
 az storage account create --name mxreturncodestorageac --resource-group resMxReturnCode --location "WestEurope" --sku Standard_LRS
 ````
