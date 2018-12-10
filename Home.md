@@ -16,8 +16,8 @@ In addition to supporting user error messages in different languages, MxReturnCo
 
 ### Implementation Details
  
-[General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
-[Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)
+* [General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
+* [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)
 
 ### Public Release Details
 
