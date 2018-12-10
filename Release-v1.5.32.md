@@ -1,6 +1,6 @@
 ### Additional Functionality
 
-1. Support Azure Blob recording of errors (GetErrorUserMsg()) and logging - see 
+1. Support Azure Blob recording of errors (GetErrorUserMsg()) and logging - see [Implement Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)
 
 2. Added MxErrorLog.GetProductName() - package product name of assembly passed to Init() or if not set MxLogMsg.DefaultContainerName
 
@@ -86,7 +86,7 @@
     Support for SendLogMsg(userId) 
 	CHECK: Add userId / logError where appropriate and any invocation that didn't use old first param default value 
 
-###Bug Fixes
+### Bug Fixes
 
 1.  Change in += operator so _errorCode = MxErrorLog.NoError if callto called SetResult() and has same MxReturnCode<type> as callby 
     correctly handles SetResult() in callby method 
