@@ -63,9 +63,9 @@ rc.Init(Assembly.GetExecutingAssembly(), "willl@abc.com", null,
 ````
 4. Deploy MxReturnCodeFnApp
 
-a. Download the latest MxReturnCodeFnApp-vx.x.x.zip from https://github.com/wpqs/MxReturnCode/blob/master/distribution/ to your PC and then upload the file to the cloud drive associated with your account (use download/upload button in Azure Portal Cmd shell)
+a. Download the latest [MxReturnCodeFnApp-vx.x.x.zip](https://github.com/wpqs/MxReturnCode/tree/master/distribution) to your PC and then upload the file to the cloud drive associated with your account (use download/upload button in Azure Portal Cmd shell)
 
-b. Issue the following commands from the Portal's Cloud Shell
+b. Issue the following command from the Portal's Cloud Shell:
 ````
 az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..xzip'
 ````
