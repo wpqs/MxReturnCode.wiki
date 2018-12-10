@@ -7,7 +7,7 @@ MxReturnCode v1.5.32 now supports the recording errors as simple blob files. Thi
 a. Initialise
 ````
 az account set --subscription MxPackage
-z group create --name resMxReturnCode --location "WestEurope"
+az group create --name resMxReturnCode --location "WestEurope"
 ````
 b. ServiceBus queue
 ````
