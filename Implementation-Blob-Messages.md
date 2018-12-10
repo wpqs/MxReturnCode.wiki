@@ -41,7 +41,7 @@ Application settings:
 ### Setup for your Application 
 Also see [Implementation General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
 
-a. Define the name of the container for storing messages (same as LogDirectories)
+a. Define the name of the container for storing messages (same as you set for LogDirectories when configuring the Azure Function App)
 ````
 select project, right-click | Properties - Product = MxReturncodeApp
 ````
