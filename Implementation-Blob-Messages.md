@@ -3,7 +3,7 @@ MxReturnCode v1.5.32 (and later versions) support the recording errors as simple
 ### Creating Azure Resources
 It is presumed you already have an Azure Subscription and resource group like resMxReturnCode. The following commands can be issued from the Portal's Cloud Shell: 
 
-a. Initialise
+a. Initialise - create your own subscription and resource group or use existing ones
 ````
 az account set --subscription MxPackage
 az group create --name resMxReturnCode --location "WestEurope"
