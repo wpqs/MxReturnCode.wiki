@@ -9,7 +9,7 @@ a. Initialise
 az account set --subscription MxPackage
 az group create --name resMxReturnCode --location "WestEurope"
 ````
-b. ServiceBus queue
+b. Create ServiceBus queue
 ````
 az servicebus namespace create  --name MxReturnCodeSBQ --location "WestEurope" --resource-group resMxReturnCode --sku Basic
 az servicebus queue create --name mxlogmsg --namespace-name MxReturnCodeSBQ --resource-group resMxReturnCode --max-size 1024 
@@ -29,7 +29,43 @@ az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group 
 az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group resMxReturnCode --settings 'LogDeleteAfterDays=30'
 ```` 
 
-2. 
+2. Configuration for your Application - MMM is Primary connection string for FnApp Service Bus Queue Send with EntityPath=mxlogmsg removed from the primaryConnectionString
+
+````
+ConnectionStrings:
+  "AzureWebJobsServiceBus": "MMM"
+Application settings:
+  "MxLogMsg:AzureServiceBusQueueName": "mxlogmsg"
+
+````
+3. Setup for your Application - as described elsewhere
+a. Define the name of the container for storing messages (same as LogDirectories=mxreturncodeapp)
+````
+select project, right-click | Properties - Product = MxReturncodeApp
+````
+b. Install Packages
+````
+Install-Package Microsoft.Extensions.Configuration -Version 2.1.1 
+Install-Package Microsoft.Extensions.Configuration.Json -Version 2.1.1
+Install-Package Microsoft.Extensions.Configuration.UserSecrets -Version 2.1.1 
+````
+c. Initialise MxReturnCode
+````
+MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1);    
+
+var config = new ConfigurationBuilder().SetBasePath(Directory.GetCurrentDirectory()).AddJsonFile("appsettings.json").AddUserSecrets<Program>().Build();
+
+rc.Init(Assembly.GetExecutingAssembly(), "willl@abc.com", null, 
+                config?["ConnectionStrings:AzureWebJobsServiceBus"], 
+                config?["MxLogMsg:AzureServiceBusQueueName"], UserMsg.SupportedCultures);
+
+````
+4. Deploy MxReturnCodeFnApp
+a. Download the latest MxReturnCodeFnApp-vx.x.x.zip from https://github.com/wpqs/MxReturnCode/blob/master/distribution/ to your PC and then upload the file to the cloud drive associated with your account (use download/upload button in Azure Portal Cmd shell)
+b. Issue the following commands from the Portal's Cloud Shell
+````
+az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..xzip'
+````
 
 
 
