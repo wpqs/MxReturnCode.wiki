@@ -2,7 +2,8 @@
 
 MxReturnCode v1.5.32 now supports the recording errors as simple blob files. This is achieved by sending the error information as a string message to an Azure Service Bus queue monitored by an Azure Function App which has responsibility for writing the string to a blob. Implementation requires:
 
-1. Creating Azure Resources - it is presumed you already have an Azure Subscription and resource group like resMxReturnCode. The following commands can be issued from the Portal's Cloud Shell: 
+### Creating Azure Resources
+It is presumed you already have an Azure Subscription and resource group like resMxReturnCode. The following commands can be issued from the Portal's Cloud Shell: 
 
 a. Initialise
 ````
@@ -29,7 +30,8 @@ az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group 
 az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group resMxReturnCode --settings 'LogDeleteAfterDays=30'
 ```` 
 
-2. Configuration for your Application - MMM is Primary connection string for FnApp Service Bus Queue Send with EntityPath=mxlogmsg removed from the primaryConnectionString
+### Configuration for your Application
+MMM is Primary connection string for FnApp Service Bus Queue Send with EntityPath=mxlogmsg removed from the primaryConnectionString
 
 ````
 ConnectionStrings:
@@ -38,7 +40,8 @@ Application settings:
   "MxLogMsg:AzureServiceBusQueueName": "mxlogmsg"
 
 ````
-3. Setup for your Application - as described elsewhere
+### Setup for your Application 
+Also see [Implementation General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
 
 a. Define the name of the container for storing messages (same as LogDirectories)
 ````
@@ -61,7 +64,7 @@ rc.Init(Assembly.GetExecutingAssembly(), "willl@abc.com", null,
                 config?["MxLogMsg:AzureServiceBusQueueName"], UserMsg.SupportedCultures);
 
 ````
-4. Deploy MxReturnCodeFnApp
+### Deploy MxReturnCodeFnApp
 
 a. Download the latest [MxReturnCodeFnApp-vx.x.x.zip](https://github.com/wpqs/MxReturnCode/tree/master/distribution) to your PC and then upload the file to the cloud drive associated with your account (use download/upload button in Azure Portal Cmd shell)
 
