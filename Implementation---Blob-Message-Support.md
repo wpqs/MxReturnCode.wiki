@@ -70,7 +70,7 @@ a. Download the latest [MxReturnCodeFnApp-vx.x.x.zip](https://github.com/wpqs/Mx
 
 b. Issue the following command from the Portal's Cloud Shell:
 ````
-az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..xzip'
+az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..x.zip'
 ````
 
 
