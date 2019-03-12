@@ -33,8 +33,7 @@ Select project (WebApp, CmdApp, etc) right click | Properties - Package
 ```` 
 Product=MyAppName
 ```` 
-Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories" 
-
+Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories". It will be converted to lowercase, truncated to 63 characters, and any characters not in the range a-z or numeric or dash (-) will be replaced with a dash. Further if the first character is a dash it will be replaced with 0 (zero) and if there are two sequential dashes they will be replaced by dash x (-x).
 
 ### Configuration for your Application
 
