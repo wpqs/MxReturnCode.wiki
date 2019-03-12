@@ -80,13 +80,13 @@ b. Issue the following command from the Portal's Cloud Shell:
 az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..x.zip'
 ````
 c. Setup your MxReturnCodeFnApp
-
+````
     "AzureWebJobsStorage": "BBB",
     "AzureWebJobsServiceBus": "NNN",
     "AzureServiceBusQueueName": "mxlogmsg",
     "LogDirectories": "mxreturncodeapp;mxidentity;MyAppName",
     "LogDeleteAfterDays": "30"
-
+````
 d. Test
 
 1. Generate an error message that generates an email report
