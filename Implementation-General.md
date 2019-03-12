@@ -124,7 +124,7 @@ Note: This implements the good practice of each method testing parameters upon e
       MxReturnCode<bool> rc = new MxReturnCode<bool>($"MxIdentity.UI.WebApp() v{GetVersion()}");
 
       rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null,
-                Configuration.GetConnectionString("AzureWebJobsServiceBus"), Configuration?["MxLogMsg:AzureServiceBusQueueName"], MxMsgs.SupportedCultures);
+                Configuration?.GetConnectionString("AzureWebJobsServiceBus"), Configuration?["MxLogMsg:AzureServiceBusQueueName"], MxMsgs.SupportedCultures);
 
            . . .
   }
