@@ -83,9 +83,11 @@ c. Setup your MxReturnCodeFnApp
     "AzureWebJobsStorage": "BBB",
     "AzureWebJobsServiceBus": "NNN",
     "AzureServiceBusQueueName": "mxlogmsg",
-    "LogDirectories": "mxreturncodeapp;mxidentity;myappname",
+    "LogDirectories": "myappname",
     "LogDeleteAfterDays": "30"
 ````
+Note: If your MxReturnFnApp supports more than one application then separate the product names with a semicolon. For example "mxreturncodeapp;mxidentity;myappname"
+
 d. Test
 
 1. Generate an error message that generates an email report
