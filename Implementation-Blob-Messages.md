@@ -84,7 +84,7 @@ c. Setup your MxReturnCodeFnApp
     "AzureWebJobsStorage": "BBB",
     "AzureWebJobsServiceBus": "NNN",
     "AzureServiceBusQueueName": "mxlogmsg",
-    "LogDirectories": "mxreturncodeapp;mxidentity;MyAppName",
+    "LogDirectories": "mxreturncodeapp;mxidentity;myappname",
     "LogDeleteAfterDays": "30"
 ````
 d. Test
