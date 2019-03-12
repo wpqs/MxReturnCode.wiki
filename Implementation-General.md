@@ -103,6 +103,8 @@ Note: This implements the good practice of each method testing parameters upon e
 **For a ASP.NET Core Web App with [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
 
 ```
+//Startup.cs
+
    public static readonly String WebAppVersion =  typeof(Startup)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
    public static readonly string WebAppName = typeof(Startup)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
 
