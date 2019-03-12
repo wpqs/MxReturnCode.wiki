@@ -27,8 +27,16 @@ az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group 
 az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group resMxReturnCode --settings 'LogDirectories=mxreturncodeapp'
 az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group resMxReturnCode --settings 'LogDeleteAfterDays=30'
 ```` 
+### Set Product Name for your Application
+
+Select project (WebApp, CmdApp, etc) right click | Properties - Package
+Product=MyAppName
+
+Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories" e.g."LogDirectories": "mxreturncodeapp;mxidentity;MyAppName",
+
 
 ### Configuration for your Application
+
 MMM is Primary connection string for FnApp Service Bus Queue Send with EntityPath=mxlogmsg removed from the primaryConnectionString
 
 ````
@@ -70,6 +78,23 @@ b. Issue the following command from the Portal's Cloud Shell:
 ````
 az functionapp deployment source config-zip --resource-group resMxReturnCode --name MxReturnCodeFnApp --src 'MxReturnCodeFnApp-vx.x..x.zip'
 ````
+c. Setup your MxReturnCodeFnApp
+
+    "AzureWebJobsStorage": "BBB",
+    "AzureWebJobsServiceBus": "NNN",
+    "AzureServiceBusQueueName": "mxlogmsg",
+    "LogDirectories": "mxreturncodeapp;",
+    "LogDeleteAfterDays": "30"
+
+d. Test
+
+1. Generate an error message that generates an email report
+2. Read the email and get the reference
+3. Use a tool like Azure Explorer to examine the contents of your Azure Storage Account (BBB)
+4. Find the reference and examine the message
+
+
+
 
 
 
