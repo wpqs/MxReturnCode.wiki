@@ -51,6 +51,8 @@ MxMsgNotFound | Informations d'erreur non trouvées. Défaut de codage. S'il vou
 MxErrTest | Test d'erreur Défaut de codage. S'il vous plaît signaler ce problème | note
 ```
 9.  Initialise MxUserMsg at the entry point of your program or in Startup (at least sometime before you display a UserMessage) and create MxReturnCode at start of each method, function, or Controller Action. Increment your MxReturnCode variable after calls to other methods either in TargetApp or in class libraries (either in same Solution or packages) and finally return it as the last statement.
+
+**For a command line app**
 ```
 using System.Reflection;
 
@@ -96,7 +98,43 @@ public static string GetVersion()
 }
 }
 ```
-This implements the good practice of each method testing parameters upon entry and having just one return statement. 
+Note: This implements the good practice of each method testing parameters upon entry and having just one return statement. 
+
+**For a ASP.NET Core Web App**
+```
+        public static readonly String WebAppVersion = typeof(Startup)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+        public static readonly string WebAppName = typeof(Startup)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
+
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        public IConfiguration Configuration { get; }
+
+        public static string GetVersion()
+        {
+            string rc = "[not set}";
+
+            var ver = Assembly.GetExecutingAssembly()?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+            if (ver != null)
+                rc = ver;
+
+            return rc;
+        }
+
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            MxReturnCode<bool> rc = new MxReturnCode<bool>($"MxIdentity.UI.WebApp() v{GetVersion()}");
+
+            rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null,
+                Configuration.GetConnectionString("AzureWebJobsServiceBus"), Configuration?["MxLogMsg:AzureServiceBusQueueName"],
+
+           . . .
+        }
+
+```
 
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Error messages not correctly setup. Please report this problem"
