@@ -100,7 +100,7 @@ public static string GetVersion()
 ```
 Note: This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 
-**For a ASP.NET Core Web App**
+**For a ASP.NET Core Web App with [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
 
 ```
    public static readonly String WebAppVersion =  typeof(Startup)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
