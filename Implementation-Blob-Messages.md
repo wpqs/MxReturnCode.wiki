@@ -30,9 +30,10 @@ az functionapp config appsettings set --name MxReturnCodeFnApp --resource-group 
 ### Set Product Name for your Application
 
 Select project (WebApp, CmdApp, etc) right click | Properties - Package
+```` 
 Product=MyAppName
-
-Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories" e.g."LogDirectories": "mxreturncodeapp;mxidentity;MyAppName",
+```` 
+Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories" 
 
 
 ### Configuration for your Application
@@ -83,7 +84,7 @@ c. Setup your MxReturnCodeFnApp
     "AzureWebJobsStorage": "BBB",
     "AzureWebJobsServiceBus": "NNN",
     "AzureServiceBusQueueName": "mxlogmsg",
-    "LogDirectories": "mxreturncodeapp;",
+    "LogDirectories": "mxreturncodeapp;mxidentity;MyAppName",
     "LogDeleteAfterDays": "30"
 
 d. Test
