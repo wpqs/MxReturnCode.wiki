@@ -46,6 +46,8 @@ Application settings:
   "MxLogMsg:AzureServiceBusQueueName": "mxlogmsg"
 
 ````
+Add the above settings to appsettings.json (localhost) and Azure WebApp application settings
+
 ### Setup for your Application 
 Also see [Implementation General](https://github.com/wpqs/MxReturnCode/wiki/Implementation-General)
 
