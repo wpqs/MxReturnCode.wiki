@@ -72,6 +72,10 @@ rc.Init(Assembly.GetExecutingAssembly(), "willl@abc.com", null,
                 config?["MxLogMsg:AzureServiceBusQueueName"], UserMsg.SupportedCultures);
 
 ````
+
+d. Apply Application Settings
+
+* see [Configuration for your Application](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages#configuration-for-your-application)
 ### Deploy MxReturnCodeFnApp
 
 a. Download the latest [MxReturnCodeFnApp-vx.x.x.zip](https://github.com/wpqs/MxReturnCode/tree/master/distribution) to your PC and then upload the file to the cloud drive associated with your account (use download/upload button in Azure Portal Cmd shell)
