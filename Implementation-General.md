@@ -93,8 +93,6 @@ class Program
    }
 }
 ```
-Note: This implements the good practice of each method testing parameters upon entry and having just one return statement. 
-
 **For a ASP.NET Core Web App see [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
 
 ### NOTES:
