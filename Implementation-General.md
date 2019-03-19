@@ -41,6 +41,7 @@ public static class ErrorCodeList
 
 6. Set TargetApp project Properties (Solution Explorer, select Project, right click | Properties)
 * Package - must set Neutral Language as English
+* Product - used as the name of the Azure container for storing error messages - see []()
  ```
 Set Assembly Neutral Language = English
 Package Version 1.0.0
