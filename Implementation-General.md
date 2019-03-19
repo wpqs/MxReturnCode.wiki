@@ -37,7 +37,7 @@ public static class ErrorCodeList
 
 4. Add strings for each user message defined in UserMsg to each of the resources files you have created. User error messages should follow the convention - first sentence=summary. last sentence=action. [rest]=detail (full stop + space after summary and details, but not after action. 
 
-5. When publishing a package with User Messages provide a copy of the associated UsrMsg class in the project's Wiki so people using your package know what strings they need to provide in their resources files. For example, anyone using MxResult knows they need to provide resource strings for "MxMsgNotFound" and "MxErrTest" as well as having a suggestion for their values.
+5. When publishing a package with User Messages provide a copy of the associated MxMsgs class in the project's Wiki so people using your package know what strings they need to provide in their resources files. For example, anyone using MxResult knows they need to provide resource strings for "MxMsgNotFound" and "MxErrTest" as well as having a suggestion for their values.
 
 6. Set TargetApp project Properties (Solution Explorer, select Project, right click | Properties)
 * Package - must set Neutral Language as English
