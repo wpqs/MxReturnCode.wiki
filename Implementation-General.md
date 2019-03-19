@@ -95,35 +95,7 @@ class Program
 ```
 Note: This implements the good practice of each method testing parameters upon entry and having just one return statement. 
 
-**For a ASP.NET Core Web App with [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
-
-```
-//Startup.cs
-
-   public static readonly String WebAppVersion =  typeof(Startup)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
-   public static readonly string WebAppName = typeof(Startup)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
-
-   public static string GetVersion()
-   {
-      string rc = "[not set}";
-
-      var ver = Assembly.GetExecutingAssembly()?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
-      if (ver != null)
-        rc = ver;
-      return rc;
-   }
-
-        // This method gets called by the runtime. Use this method to add services to the container.
-   public void ConfigureServices(IServiceCollection services)
-   {
-      MxReturnCode<bool> rc = new MxReturnCode<bool>($"MxIdentity.UI.WebApp() v{GetVersion()}");
-
-      rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null,
-                Configuration?.GetConnectionString("AzureWebJobsServiceBus"), Configuration?["MxLogMsg:AzureServiceBusQueueName"], MxMsgs.SupportedCultures);
-
-           . . .
-  }
-```
+**For a ASP.NET Core Web App see [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
 
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Error messages not correctly setup. Please report this problem"
