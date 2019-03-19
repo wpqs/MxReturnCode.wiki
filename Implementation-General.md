@@ -71,44 +71,26 @@ using System.Reflection;
 
 class Program
 {
-static int Main(string[] args)
-{
-    MxReturnCode<int> rc = new MxReturnCode<int>(string.Format("{0} v{1}", "ReturnCodeApp()", GetVersion()), 1, "defects@ovaryvis.org");  
-    MxUserMsg.Init(Assembly.GetExecutingAssembly(), UserMsg.SupportedCultures);
-  
-    rc += AddFunction(99, 101);
-    if (rc.IsError())
-        log(rc.GetErrorTechMsg());
-    else
-    {
-        rc += GetFurtherResult();
-    }
-    if (rc.IsError())
-        Console.WriteLine(rc.GetErrorUserMsg());
-    else
-        Console.WriteLine(rc.GetResult());
-    return rc.GetResult();
-}
+   public static readonly String WebAppVersion = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+   public static readonly string WebAppName = typeof(Program)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
 
-public MxReturnCode<int> AddFunction(int a, int b)
-{
-    MxReturnCode<int> rc = new MxReturnCode<int>("AddFunction()", -1);
-    if ((a > b) || (b > 200))
-        rc.SetError(2010301, MxError.Source.Param, "bad data", UserMsg.MxErrTest);
-    else
-        rc.SetResult(a + b);
-    return rc;
-}
+   static int Main(string[] args)
+   {
+      MxReturnCode<int> rc = new MxReturnCode<int>($"{Program.WebAppName} v{Program.WebAppVersion}", 1);
 
-public static string GetVersion()
-{
-    string rc = "[not set}";
+      rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null, null, null, MxMsgs.SupportedCultures);
 
-    var ver = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
-    if (ver != null)
-        rc = ver;
-    return rc;
-}
+      if ((1 + 1) == 2)
+         rc.SetError(2010101, MxError.Source.Data, "Invalid calculation", MxMsgs.MxErrTest);
+      else
+         rc.SetResult(0);
+
+      Console.WriteLine(rc.GetInvokeDetails());
+      Console.WriteLine(rc.IsError() ? rc.GetErrorUserMsg() : $"Hello World!");
+      Console.WriteLine(rc.IsError() ? rc.GetErrorTechMsg(): "no error");
+
+      return rc.GetResult();
+   }
 }
 ```
 Note: This implements the good practice of each method testing parameters upon entry and having just one return statement. 
