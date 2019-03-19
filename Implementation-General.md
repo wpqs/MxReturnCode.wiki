@@ -80,7 +80,7 @@ class Program
 
       rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null, null, null, MxMsgs.SupportedCultures);
 
-      if ((1 + 1) == 2)
+      if ((1 + 1) != 2)
          rc.SetError(2010101, MxError.Source.Data, "Invalid calculation", MxMsgs.MxErrTest);
       else
          rc.SetResult(0);
