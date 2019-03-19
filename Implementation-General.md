@@ -1,8 +1,8 @@
 ### Adding MxReturnCode to your project (TargetApp)
 
-1. Create a class for defining your User Messages, for example 
+1. Create a class for defining your MxMessages, for example 
 ```
-public static class UserMsg
+public static class MxMsgs
 {
 public const string SupportedCultures = "en;fr-FR;";      //must end with ;
 
