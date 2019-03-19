@@ -104,8 +104,6 @@ class Program
 
 * The resource file to support 'en' must be called 'Resources.resx' and the resource files to support other cultures must have the name of the culture in the name, for example 'Resources.fr-FR.resx'. To ensure the correct locations of these resource files select the Properties folder of the project (as shown in Solution Explorer), right click | Add new item - Resources File.
 
-* The optional parameter defects@ovaryvis.org is the email address which will receive any defect reports. It is stored in a static so only needs to be defined once. In the case of a WebApp best done in Startup
-
 * Methods in the calling tree create MxReturnCode in the same way as main. Typically the deepest methods calls SetResult() which in turn calls SetSuccess()
 	
 * IsSuccess() returns true if IsError() returns false - i.e. _errorCode != NoError or 0 
