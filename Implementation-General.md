@@ -7,14 +7,12 @@ public static class MxMsgs
 public const string SupportedCultures = "en;fr-FR;";      //must end with ;
 
 //Messages
-public const string MxMsgNotFound = "MxMsgNotFound";
-//"Message not found. Coding defect. Please report this problem" 
+public const string MxMsgNotFound = "MxMsgNotFound"; //"Message not found. Coding defect. Please report this problem" 
 
 //Warnings - must start with text 'Warning'
 
 //Errors 
-public const string MxErrTest = "MxErrTest";
-//"Error test. Coding defect. Please report this problem"
+public const string MxErrTest = "MxErrTest"; //"Error test. Coding defect. Please report this problem"
 
 }
 
