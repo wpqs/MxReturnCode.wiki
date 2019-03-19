@@ -1,6 +1,6 @@
 ### Adding MxReturnCode to your project (TargetApp)
 
-1. Create a class for defining your MxMessages, for example 
+1. For each project that uses MxReturnCode create a class for defining your MxMessages, for example 
 ```
 public static class MxMsgs
 {
