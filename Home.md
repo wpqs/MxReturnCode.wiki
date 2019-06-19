@@ -26,4 +26,5 @@ Note this project is still at an experimental stage
 * [v1.3.1 25 July 2018](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.3.1)
 * [v1.4.30 3 Sept 2018](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.4.30)
 * [v1.5.32 10 Dec 2018](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.5.32)
+* [v1.6.30 18 Jun 2019](https://github.com/wpqs/MxReturnCode/wiki/Release-v1.6.30)
 
