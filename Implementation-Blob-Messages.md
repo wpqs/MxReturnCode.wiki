@@ -35,6 +35,14 @@ Product=MyAppName
 ```` 
 Note: MyAppName is the name of the directory for your log messages. It must be included in your MxReturnCodeFnApp setting  "LogDirectories". It will be converted to lowercase, truncated to 63 characters, and any characters not in the range a-z or numeric or dash (-) will be replaced with a dash. Further if the first character is a dash it will be replaced with 0 (zero) and if there are two sequential dashes they will be replaced by dash x (-x).
 
+### Set Package Version for your Application (supported > v1.6.30)
+
+Select project (WebApp, CmdApp, etc) right click | Properties - Package
+```` 
+Package version=1.0.0
+```` 
+Note: The Package version name should only contain numerics (0-9) separated by dots (max length=32). Every log written to the directory for your application's log messages (blob) has a filename formed from the Package version name (starts with 'v' and dots replaced with dashes), a '\' character and a string formed from current date-time-GUID. In this way the logs will be organised in subfolders by your application's Package version number.
+
 ### Configuration for your Application
 
 MMM is Primary connection string for FnApp Service Bus Queue Send with EntityPath=mxlogmsg removed from the primaryConnectionString
