@@ -41,7 +41,7 @@ Select project (WebApp, CmdApp, etc) right click | Properties - Package
 ```` 
 Package version=1.0.0
 ```` 
-Note: The Package version name should only contain numerics (0-9) separated by dots (max length=32). Every log written to the directory for your application's log messages (blob) has a filename formed from the Package version name (starts with 'v' and dots replaced with dashes), a '\' character and a string formed from current date-time-GUID. In this way the logs will be organised in subfolders by your application's Package version number.
+Note: The Package version name should only contain numerics (0-9) separated by dots (max length=32). Every log written to the directory for your application's log messages is given a filename formed from the Package version name, a '\' character and a string formed from current date-time-GUID. In this way your logs will be organised into subfolders by your application's Package version number (which has 'v' prepended and dots replaced with dashes).
 
 ### Configuration for your Application
 
