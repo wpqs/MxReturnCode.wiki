@@ -22,7 +22,7 @@ static async Task<int> Main(string[] args)
    Console.WriteLine($""MxDotNetUtilsCmdApp v1.0.30.0".{Environment.NewLine}");
 
    var cmdLineParams = new CmdLineParamsApp();
-   var ret = cmdLineParams.Initialise(null);
+   **var ret = cmdLineParams.Initialise(args);**
    rc += ret;
    if (ret.IsError(true))
    {
