@@ -78,7 +78,7 @@ class Program
    {
       MxReturnCode<int> rc = new MxReturnCode<int>($"{Program.WebAppName} v{Program.WebAppVersion}", 1);
 
-      rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", null, null, null, MxMsgs.SupportedCultures);
+      rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", MxMsgs.SupportedCultures); //updated for v1.6.30
 
       if ((1 + 1) != 2)
          rc.SetError(2010101, MxError.Source.Data, "Invalid calculation", MxMsgs.MxErrTest);
