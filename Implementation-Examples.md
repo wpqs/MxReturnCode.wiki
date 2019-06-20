@@ -39,6 +39,22 @@ static async Task<int> Main(string[] args)
    return rc.GetResult();
 }
 
+```  
+### Output - error, cmdLineParams.Initialise(null)
+```   
+MxDotNetUtilsCmdApp v1.0.30.0.
+
+error 2010101: Error test. Coding defect. Please report this problem.
+error 2010101-param: args.Length=-1
+MxDotNetUtilsCmdApp v1.0.30.0 start | CmdLineParams.Initialise start | CmdLineParams.Initialise error 2010101-param: args.Length=-1
+-1
+```   
+### Output - success, cmdLineParams.Initialise(args)
+```   
+MxDotNetUtilsCmdApp v1.0.30.0.
+
+ok
+0
 ```   
 ### Notes:
 1. Initialise - MxReturnCode ctor: 
@@ -59,20 +75,5 @@ static async Task<int> Main(string[] args)
    d. rc.GetErrorTechMsg() displays something meaningful to the developer
    e. rc.GetLog() displays the log - see Output - error
 
-### Output - error, cmdLineParams.Initialise(null)
-```   
-MxDotNetUtilsCmdApp v1.0.30.0.
 
-error 2010101: Error test. Coding defect. Please report this problem.
-error 2010101-param: args.Length=-1
-MxDotNetUtilsCmdApp v1.0.30.0 start | CmdLineParams.Initialise start | CmdLineParams.Initialise error 2010101-param: args.Length=-1
--1
-```   
-### Output - success, cmdLineParams.Initialise(args)
-```   
-MxDotNetUtilsCmdApp v1.0.30.0.
-
-ok
-0
-```   
       
