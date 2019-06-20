@@ -71,13 +71,13 @@ using System.Reflection;
 
 class Program
 {
-   public static readonly String WebAppVersion =  typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version ?? "[not set]";
-   public static readonly string WebAppName = typeof(Program)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
-   public static readonly string CopyrightNotice = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "[not set]";
+   public static readonly String CmdAppVersion =  typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version ?? "[not set]";
+   public static readonly string CmdAppName = typeof(Program)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
+   public static readonly string CmdAppCopyright = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "[not set]";
 
    static int Main(string[] args)
    {
-      MxReturnCode<int> rc = new MxReturnCode<int>($"{Program.WebAppName} v{Program.WebAppVersion}", 1);
+      MxReturnCode<int> rc = new MxReturnCode<int>($"{Program.CmdAppName} v{Program.CmdAppVersion}", 1);
 
       rc.Init(Assembly.GetExecutingAssembly(), "admin@imageqc.com", MxMsgs.SupportedCultures); //updated for v1.6.30
 
