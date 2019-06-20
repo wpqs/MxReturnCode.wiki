@@ -94,7 +94,7 @@ class Program
    }
 }
 ```
-**For a ASP.NET Core Web App see [Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages)**
+**[Blob Messages](https://github.com/wpqs/MxReturnCode/wiki/Implementation-Blob-Messages) explains how to save all error message (except user) to Azure Blob storage**
 
 ### NOTES:
 * You must add a string to your resources files for MxMsgNotFound and format its value like a User error message - i.e. "Message not found. Error messages not correctly setup. Please report this problem"
