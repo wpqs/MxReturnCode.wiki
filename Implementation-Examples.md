@@ -39,7 +39,14 @@ static async Task<int> Main(string[] args)
    return rc.GetResult();
 }
 
-```  
+``` 
+### Output - success, cmdLineParams.Initialise(args)
+```   
+MxDotNetUtilsCmdApp v1.0.30.0.
+
+ok
+0
+```   
 ### Output - error, cmdLineParams.Initialise(null)
 ```   
 MxDotNetUtilsCmdApp v1.0.30.0.
@@ -49,13 +56,7 @@ error 2010101-param: args.Length=-1
 MxDotNetUtilsCmdApp v1.0.30.0 start | CmdLineParams.Initialise start | CmdLineParams.Initialise error 2010101-param: args.Length=-1
 -1
 ```   
-### Output - success, cmdLineParams.Initialise(args)
-```   
-MxDotNetUtilsCmdApp v1.0.30.0.
-
-ok
-0
-```   
+ 
 ### Notes:
 1. Initialise - MxReturnCode ctor: 
    a. "CmdLineParams.Initialise" is class name and method name
