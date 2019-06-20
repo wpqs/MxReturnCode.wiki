@@ -71,8 +71,9 @@ using System.Reflection;
 
 class Program
 {
-   public static readonly String WebAppVersion = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+   public static readonly String WebAppVersion =  typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version ?? "[not set]";
    public static readonly string WebAppName = typeof(Program)?.GetTypeInfo()?.Assembly?.GetName().Name ?? "[not set]";
+   public static readonly string CopyrightNotice = typeof(Program)?.GetTypeInfo()?.Assembly?.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "[not set]";
 
    static int Main(string[] args)
    {
