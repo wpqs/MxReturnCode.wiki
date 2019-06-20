@@ -72,8 +72,8 @@ MxDotNetUtilsCmdApp v1.0.30.0 start | CmdLineParams.Initialise start | CmdLinePa
 4. Main() - processing value returned by cmdLineParams.Initialise(null);
    1.  rc += ret updates the MxReturnCode variable in Main (rc) with the results of the call to cmdLineParams.Initialise(). Two variables are needed because the type of the MxReturnCode variable returned by cmdLineParams.Initialise() is a string whereas the type of the MxReturnCode variable for Main is an integer. If they were the same type then you could simplify the call - rc += cmdLineParams.Initialise(null).
    2.  IsError(true) means the failure of Initialise() to invoke SetResult is considered an error, where as IsError(false) will ignore this condition (which can be useful in nested methods)
-   3. rc.GetErrorUserMsg() displays something meaningful to the user (possibly in their own language like French)
-   4. rc.GetErrorTechMsg() displays something meaningful to the developer
+   3. rc.GetErrorUserMsg() displays something meaningful to the user, possibly in their own language like French
+   4. rc.GetErrorTechMsg() displays something meaningful to the developer always in his/her language (English)
    5. rc.GetLog() displays the log (see Output - error). The '|' characters represent places for newlines.
 
 
