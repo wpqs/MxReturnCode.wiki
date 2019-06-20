@@ -62,19 +62,19 @@ MxDotNetUtilsCmdApp v1.0.30.0 start | CmdLineParams.Initialise start | CmdLinePa
    a. "CmdLineParams.Initialise" is class name and method name
    b. "nok" is the default result - i.e. what rc.GetResult() returns if rc.SetResult is not invoked
 2. Initialise - SetError:
-   a. 2010101 is a unique error code - see MxMsgs.cs for its format
-   b. MxError.Source.Param is the type of error - bad params
-   c. $"args.Length={args?.Length ?? -1}" is what is reported by GetErrorTechMsg()
-   d. "MxErrTest" is the name of the resource key whose value is reported by GetErrorUserMsg()
+   1. 2010101 is a unique error code - see MxMsgs.cs for its format
+   2. MxError.Source.Param is the type of error - bad params
+   3. $"args.Length={args?.Length ?? -1}" is what is reported by GetErrorTechMsg()
+   4. "MxErrTest" is the name of the resource key whose value is reported by GetErrorUserMsg()
 3. Main - MxReturnCode ctor
-   a.  "MxDotNetUtilsCmdApp v1.0.30.0" is product name and version as set in properties | package
-   b. -1 is  the default result - i.e. what rc.GetResult() returns if rc.SetResult is not invoked
+   1.  "MxDotNetUtilsCmdApp v1.0.30.0" is product name and version as set in properties | package
+   2. -1 is  the default result - i.e. what rc.GetResult() returns if rc.SetResult is not invoked
 4. Main - processing value returned by cmdLineParams.Initialise(null);
-   a.  rc += ret updates the MxReturnCode variable in Main (rc) with the results of the call to cmdLineParams.Initialise(). Two variables are needed because the type of the MxReturnCode variable returned by cmdLineParams.Initialise() is a string whereas the type of the MxReturnCode variable for Main is an integer. If they were the same type then you could simplify the call - rc += cmdLineParams.Initialise(null).
-   b.  IsError(true) means the failure of Initialise() to invoke SetResult is considered an error, where as IsError(false) will ignore this condition (which can be useful in nested methods)
-   c. rc.GetErrorUserMsg() displays something meaningful to the user (possibly in their own language like French)
-   d. rc.GetErrorTechMsg() displays something meaningful to the developer
-   e. rc.GetLog() displays the log - see Output - error
+   1.  rc += ret updates the MxReturnCode variable in Main (rc) with the results of the call to cmdLineParams.Initialise(). Two variables are needed because the type of the MxReturnCode variable returned by cmdLineParams.Initialise() is a string whereas the type of the MxReturnCode variable for Main is an integer. If they were the same type then you could simplify the call - rc += cmdLineParams.Initialise(null).
+   2.  IsError(true) means the failure of Initialise() to invoke SetResult is considered an error, where as IsError(false) will ignore this condition (which can be useful in nested methods)
+   3. rc.GetErrorUserMsg() displays something meaningful to the user (possibly in their own language like French)
+   4. rc.GetErrorTechMsg() displays something meaningful to the developer
+   5. rc.GetLog() displays the log - see Output - error
 
 
       
